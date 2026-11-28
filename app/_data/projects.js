@@ -149,11 +149,11 @@ export const projects = [
    {
     id: 12,
     slug: "haut-logistics",
-    name: "Haut Logistics (Web Design)",
+    name: "Haut Logistics",
     category: "Web Development",
     type: "web",
     tools: "Figma",
-    desc: "A Website Redesign of an existing logistics company in Canada.",
+    desc: "A Website Redesign and redevelopment of an existing logistics company in Canada.",
     image: "/hautlogistics.png",
     screenBg: "bg-amber-100",
     tag: "bg-amber-50 text-amber-700",
