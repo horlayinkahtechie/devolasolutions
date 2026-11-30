@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { HiOutlineNewspaper } from "react-icons/hi2";
 import { listBlogPosts } from "../_lib/blog-service";
 
 const Label = ({ text }) => (
@@ -93,7 +94,9 @@ export default async function Blog({ searchParams }) {
         <div className="max-w-7xl mx-auto">
           {posts.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">📝</div>
+              <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl text-slate-400">
+                <HiOutlineNewspaper />
+              </div>
               <p className="text-slate-400 text-sm font-medium">
                 {tag || category ? "No posts match this filter yet." : "No posts yet — check back soon."}
               </p>

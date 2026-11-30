@@ -90,14 +90,17 @@ export default function AdminLoginPage() {
 
   if (!adminFirebaseConfigured) {
     return (
-      <div className="min-h-[70vh] flex items-center justify-center px-5 py-20 text-center">
+      <div className="min-h-[70vh] flex items-center justify-center px-5 py-20 text-center bg-[#fafafa]">
         <p className="text-sm text-slate-500">The admin portal isn&apos;t set up yet.</p>
       </div>
     );
   }
 
+  const inputClassName =
+    "w-full bg-white border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 outline-none focus:ring-2 focus:ring-[#FF5C00]/20 focus:border-[#FF5C00]";
+
   return (
-    <div className="min-h-[70vh] flex items-center justify-center px-5 py-20">
+    <div className="min-h-[70vh] flex items-center justify-center px-5 py-20 bg-[#fafafa]">
       <div className="w-full max-w-sm bg-white border border-slate-100 rounded-3xl p-8 shadow-sm">
         <h1 className="text-2xl font-black text-slate-900 mb-6">Admin sign in</h1>
 
@@ -111,7 +114,7 @@ export default function AdminLoginPage() {
               value={smsCode}
               onChange={(e) => setSmsCode(e.target.value)}
               placeholder="123456"
-              className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#FF5C00]/20 focus:border-[#FF5C00]"
+              className={inputClassName}
             />
             <button
               type="submit"
@@ -128,7 +131,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Email"
-              className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#FF5C00]/20 focus:border-[#FF5C00]"
+              className={inputClassName}
             />
             <input
               type="password"
@@ -136,7 +139,7 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Password"
-              className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-[#FF5C00]/20 focus:border-[#FF5C00]"
+              className={inputClassName}
             />
             <button
               type="submit"
