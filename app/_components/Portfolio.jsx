@@ -74,10 +74,14 @@ const ProjectCard = ({ project }) => {
   );
 };
 
+const MAX_VISIBLE = 15;
+
 const Portfolio = () => {
   const [active, setActive] = useState(filters[0].value);
 
   const filtered = allProjects.filter((p) => p.category === active);
+  const visible = filtered.slice(0, MAX_VISIBLE);
+  const hasMore = filtered.length > MAX_VISIBLE;
 
   return (
     <section className="py-24 px-5 md:px-10 bg-[#fafafa]">
@@ -127,9 +131,9 @@ const Portfolio = () => {
         </div>
 
         {/* Grid */}
-        {filtered.length > 0 ? (
+        {visible.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((p) => (
+            {visible.map((p) => (
               <ProjectCard key={p.id} project={p} />
             ))}
           </div>
@@ -144,14 +148,19 @@ const Portfolio = () => {
         <div className="mt-12 pt-8 border-t border-slate-100 flex items-center justify-between">
           <p className="text-sm text-slate-400 font-medium">
             Showing{" "}
-            <span className="text-slate-900 font-bold">{filtered.length}</span>{" "}
+            <span className="text-slate-900 font-bold">{visible.length}</span>{" "}
+            {hasMore && (
+              <>
+                of <span className="text-slate-900 font-bold">{filtered.length}</span>{" "}
+              </>
+            )}
             {active} project{filtered.length !== 1 ? "s" : ""}
           </p>
           <Link
             href="/portfolio"
             className="inline-flex items-center gap-2 bg-slate-900 text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-[#FF5C00] transition-colors duration-300"
           >
-            See Full Portfolio →
+            {hasMore ? "View More Projects →" : "See Full Portfolio →"}
           </Link>
         </div>
       </div>
