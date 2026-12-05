@@ -134,9 +134,11 @@ export default function Home() {
       <TrustBar />
       <About />
       <Services />
-      <SolutionsCatalog />
       <WhyUs />
       <Portfolio  />
+
+
+      <SolutionsCatalog />
       <FAQs />
       <Testimonials />
       <FinalCTA />
