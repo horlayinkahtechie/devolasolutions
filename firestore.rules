@@ -53,6 +53,15 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Client/domain-renewal tracker — never public, Admin-SDK-only (the
+    // admin API routes under app/api/admin/clients already verify the
+    // admin session before touching this). Listed explicitly for the same
+    // documentation reasons as blogPosts above, even though the catch-all
+    // below would deny it either way.
+    match /clients/{clientId} {
+      allow read, write: if false;
+    }
+
     // Everything else — users, enrollments, payments, progress, audit
     // logs, rate limits, login tokens, marketing preferences — is
     // Admin-SDK-only. No client reads, no client writes.

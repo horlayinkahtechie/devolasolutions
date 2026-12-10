@@ -10,7 +10,10 @@ import LogoutButton from "../_components/LogoutButton";
    since the sidebar below is meant to grow with more managed resources
    (pages, testimonials, pricing...) over time — each new one is a nav
    entry + its own route, not another auth check to remember. */
-const navItems = [{ label: "Blog Posts", href: "/admin/blog" }];
+const navItems = [
+  { label: "Blog Posts", href: "/admin/blog" },
+  { label: "Clients", href: "/admin/clients" },
+];
 
 export default async function AdminDashboardLayout({ children }) {
   const session = await requireAdmin();

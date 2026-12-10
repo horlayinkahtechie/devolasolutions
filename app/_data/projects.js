@@ -467,7 +467,7 @@ export const projects = [
       gallery: ["/campfleetweb.png"],
       testimonial: null,
       appLinks: {
-        android: "https://expo.dev/accounts/horlayinkah/projects/campfleets/builds/a01f7524-6bf4-4744-977d-7e3d62ef6cc4",
+        android: "https://play.google.com/store/apps/details?id=com.horlayinkah.campfleets",
         ios: "https://expo.dev/accounts/horlayinkah/projects/campfleets/builds/a01f7524-6bf4-4744-977d-7e3d62ef6cc4",
       },
     },
@@ -689,18 +689,18 @@ export const projects = [
         "Built TaskBell, the app's built-in academic toolkit — tasks with subtasks and due dates, a class timetable, exams tracker, CGPA calculator, course/credit-unit log, and a Pomodoro timer",
         "Built account security and controls: two-factor authentication, device/session management with remote sign-out, and granular per-content privacy settings",
       ],
-      duration: "About 2 months to design and build — deployment is in progress.",
+      duration: "About 2 months to design and build.",
       testimonial: {
         quote: "I just love the interface, it's sleek, modern and exactly what I wanted.",
         name: "Lukman",
         role: "Founder, Campfleet",
       },
       appLinks: {
-        android: "https://expo.dev/accounts/horlayinkah/projects/campfleets/builds/a01f7524-6bf4-4744-977d-7e3d62ef6cc4",
+        android: "https://play.google.com/store/apps/details?id=com.horlayinkah.campfleets",
       },
     },
   },
-  
+
   {
     id: 8,
     slug: "mr-vincent-itodo",
