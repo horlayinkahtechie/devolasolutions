@@ -132,12 +132,10 @@ export default function Home() {
       <Navbar />
       <Hero />
       <TrustBar />
-      <About />
       <Services />
       <WhyUs />
       <Portfolio  />
-
-
+      <About />
       <SolutionsCatalog />
       <FAQs />
       <Testimonials />
