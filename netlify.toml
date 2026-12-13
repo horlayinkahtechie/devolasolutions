@@ -1,5 +1,9 @@
 [build.environment]
-  NODE_VERSION = "20"
+  # firebase-admin's own package.json requires >=22 (not just Next.js's own
+  # >=20.9) — it needs Node 22's require(esm) interop to load jwks-rsa's
+  # ESM-only "jose" dependency, used by verifyIdToken/verifySessionCookie.
+  # Node 20 throws ERR_REQUIRE_ESM here instead.
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
