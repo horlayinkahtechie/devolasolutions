@@ -21,7 +21,7 @@ export async function POST(request) {
   }
 
   try {
-    const auth = getAdminAuth();
+    const auth = await getAdminAuth();
     const decoded = await auth.verifyIdToken(idToken, true);
     const cookieValue = await mintSessionCookie(idToken);
     await setSessionCookie(cookieValue);

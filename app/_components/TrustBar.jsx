@@ -1,19 +1,25 @@
 import { BsBank, BsGlobe2 } from "react-icons/bs";
 
 const servedCountries = [
-  "🇳🇬 Nigeria",
-  "🇺🇸 United States",
-  "🇬🇧 United Kingdom",
-  "🇨🇦 Canada",
-  "🇩🇪 Germany",
-  "🇳🇱 Netherlands",
-  "🇪🇸 Spain",
+  "Nigeria",
+  "United States",
+  "United Kingdom",
+  "Canada",
+  "Germany",
+  "Netherlands",
+  "Spain",
 ];
 
 const clients = [
+  "Dwelcore", 
   "GTA Hotels",
   "That Local Girl",
+  "Haut Logistics",
+  "Campfleet",
   "LolasElan",
+  "Aznar Prime Estates",
+  "With Love by TLG",
+  "Apex PC Repairs",
   "Royal Moss Hotel",
   "LolasElan",
   "Amazon World",
@@ -22,10 +28,10 @@ const clients = [
   "Ayora Tribe Limited",
   "Peace Apartments",
   "Precious apartments",
-  "Campfleet",
-  "Dwelcore", 
-  "With Love by TLG",
-  "Haut Logistics"
+  "Feberto",
+  "Ocla Botanicals",
+  "Stalcom Limited",
+  "Ayorbas Investment Limited",
 ];
 
 const TrustBar = () => (

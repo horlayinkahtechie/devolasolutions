@@ -1,6 +1,5 @@
 import { initializeApp, getApps, cert } from "firebase-admin/app";
 import { getFirestore } from "firebase-admin/firestore";
-import { getAuth } from "firebase-admin/auth";
 
 /* Firebase Admin SDK for the main marketing site (not the "edu" sub-app —
    see app/edu/_lib/firebase-admin.js for that one). Same Firebase project,
@@ -15,7 +14,17 @@ import { getAuth } from "firebase-admin/auth";
    `server-only` throws unconditionally outside Next's "react-server"
    resolution condition (`node -e "require('server-only')"` throws) — so
    importing it here would crash that function at cold start. Every new
-   lib file this feature adds follows the same rule. */
+   lib file this feature adds follows the same rule.
+
+   "firebase-admin/auth" is imported dynamically inside getAdminAuth() below,
+   NOT statically up here — verified live that its dependency chain
+   (jwks-rsa -> jose, ESM-only) throws ERR_REQUIRE_ESM on Netlify's Next
+   Runtime. A static top-level import forces that module to load the moment
+   ANYTHING imports this file, even code that only ever calls getAdminDb()
+   and never touches auth at all — which is exactly why routes with no auth
+   dependency (e.g. the blog listing) were crashing. The dynamic import
+   confines that risk to the one function that actually needs it, where it's
+   already wrapped in try/catch by every caller (see app/_lib/auth.js). */
 
 const projectId = process.env.FIREBASE_PROJECT_ID;
 const clientEmail = process.env.FIREBASE_CLIENT_EMAIL;
@@ -45,6 +54,7 @@ export function getAdminDb() {
   return getFirestore(getAdminApp());
 }
 
-export function getAdminAuth() {
+export async function getAdminAuth() {
+  const { getAuth } = await import("firebase-admin/auth");
   return getAuth(getAdminApp());
 }

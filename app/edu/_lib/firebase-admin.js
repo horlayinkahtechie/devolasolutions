@@ -1,6 +1,5 @@
 import "server-only";
 import { initializeApp, getApps, cert } from "firebase-admin/app";
-import { getAuth } from "firebase-admin/auth";
 import { getFirestore } from "firebase-admin/firestore";
 
 /* Firebase ADMIN SDK — server-only (route handlers, server components,
@@ -39,7 +38,18 @@ function getEduAdminApp() {
   return app;
 }
 
-export function getEduAdminAuth() {
+/* Dynamically imported — NOT a static top-level import — because
+   "firebase-admin/auth"'s dependency chain (jwks-rsa -> jose, ESM-only)
+   throws ERR_REQUIRE_ESM on Netlify's Next Runtime. A static import forces
+   that module to load the moment anything imports this file at all, even
+   code that only ever calls getEduAdminDb() and never touches auth —
+   exactly the bug that took down unrelated routes (verified live; see
+   app/_lib/firebase-admin.js's identical fix for the general admin/blog
+   system for the full account). Confining it to this function means the
+   risk only exists where it's already wrapped in try/catch by every
+   caller (see app/edu/_lib/auth.js). */
+export async function getEduAdminAuth() {
+  const { getAuth } = await import("firebase-admin/auth");
   return getAuth(getEduAdminApp());
 }
 

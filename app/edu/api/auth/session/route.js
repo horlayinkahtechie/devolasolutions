@@ -24,7 +24,7 @@ export async function POST(request) {
   }
 
   try {
-    const auth = getEduAdminAuth();
+    const auth = await getEduAdminAuth();
     // Fresh verification (not the session-cookie path) — this is the token
     // minted moments ago by the client SDK, not yet our own cookie.
     const decoded = await auth.verifyIdToken(idToken, true);

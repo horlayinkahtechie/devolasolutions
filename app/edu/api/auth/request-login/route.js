@@ -54,7 +54,7 @@ export async function POST(request) {
     }
 
     const user = snap.docs[0].data();
-    const auth = getEduAdminAuth();
+    const auth = await getEduAdminAuth();
     const link = await auth.generateSignInWithEmailLink(normalizedEmail, {
       url: `${EDU_BASE_URL}/login/complete`,
       handleCodeInApp: true,

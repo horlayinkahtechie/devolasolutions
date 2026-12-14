@@ -11,7 +11,7 @@ export const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 14; // 14 days — Firebas
    itself is never stored — only this opaque cookie is, so a leaked
    access-token-style credential from browser storage isn't possible. */
 export async function mintSessionCookie(idToken) {
-  const auth = getEduAdminAuth();
+  const auth = await getEduAdminAuth();
   return auth.createSessionCookie(idToken, { expiresIn: SESSION_MAX_AGE_SECONDS * 1000 });
 }
 
@@ -48,7 +48,7 @@ export async function getEduSession() {
   if (!cookieValue) return null;
 
   try {
-    const auth = getEduAdminAuth();
+    const auth = await getEduAdminAuth();
     const decoded = await auth.verifySessionCookie(cookieValue, true);
     return {
       uid: decoded.uid,
@@ -64,7 +64,7 @@ export async function getEduSession() {
 /* Revokes every refresh token for a user, so every existing session cookie
    (every device) fails verifyCheckRevoked on its very next check. */
 export async function revokeAllSessions(uid) {
-  const auth = getEduAdminAuth();
+  const auth = await getEduAdminAuth();
   await auth.revokeRefreshTokens(uid);
 }
 

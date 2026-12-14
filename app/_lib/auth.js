@@ -16,7 +16,7 @@ export const ADMIN_SESSION_COOKIE = "admin_session";
 export const ADMIN_SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 14; // 14 days — Firebase's createSessionCookie cap.
 
 export async function mintSessionCookie(idToken) {
-  const auth = getAdminAuth();
+  const auth = await getAdminAuth();
   return auth.createSessionCookie(idToken, { expiresIn: ADMIN_SESSION_MAX_AGE_SECONDS * 1000 });
 }
 
@@ -47,7 +47,7 @@ export async function getAdminSession() {
   if (!cookieValue) return null;
 
   try {
-    const auth = getAdminAuth();
+    const auth = await getAdminAuth();
     const decoded = await auth.verifySessionCookie(cookieValue, true);
     return {
       uid: decoded.uid,
@@ -60,7 +60,7 @@ export async function getAdminSession() {
 }
 
 export async function revokeAllSessions(uid) {
-  const auth = getAdminAuth();
+  const auth = await getAdminAuth();
   await auth.revokeRefreshTokens(uid);
 }
 
