@@ -201,6 +201,58 @@ const FeaturedCard = ({ project }) => {
 };
 
 /* ─────────────────────────────────
+   MOBILE APP ROW (phone screenshot left, details + link right —
+   deliberately not a card: a plain row, divided by hairlines, for the
+   "Mobile App" tab specifically)
+───────────────────────────────── */
+const MobileAppRowContent = ({ project }) => (
+  <div className="flex flex-col sm:flex-row items-start sm:items-stretch gap-6 py-8">
+    {/* Phone screenshot */}
+    <div className="relative w-full sm:w-48 h-64 shrink-0 rounded-2xl overflow-hidden">
+      <ProjectImage project={project} sizes="(max-width: 640px) 100vw, 192px" />
+    </div>
+
+    {/* Details */}
+    <div className="flex-1 min-w-0 flex flex-col justify-center">
+      <div className="flex items-center gap-2 mb-2.5">
+        <span className={`inline-flex items-center px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest ${project.tag}`}>
+          {project.category}
+        </span>
+        <StatusBadge status={project.status} />
+      </div>
+      <h3 className="text-xl font-black text-slate-900 tracking-tight leading-tight mb-1.5">
+        {project.name}
+      </h3>
+      <p className="text-xs text-slate-400 mb-2.5">{project.tools}</p>
+      <p className="text-sm text-slate-500 leading-relaxed line-clamp-2 mb-4 max-w-lg">
+        {project.desc}
+      </p>
+      <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF5C00] group-hover:gap-2.5 transition-all duration-200 w-fit">
+        View Project Details
+        <span className="transition-transform duration-200 group-hover:translate-x-0.5">→</span>
+      </span>
+    </div>
+  </div>
+);
+
+const MobileAppRow = ({ project }) => {
+  if (project.caseStudy) {
+    return (
+      <Link href={`/portfolio/${project.slug}`} className="block group">
+        <MobileAppRowContent project={project} />
+      </Link>
+    );
+  }
+  return project.link ? (
+    <Link href={project.link} target="_blank" rel="noopener noreferrer" className="block group">
+      <MobileAppRowContent project={project} />
+    </Link>
+  ) : (
+    <MobileAppRowContent project={project} />
+  );
+};
+
+/* ─────────────────────────────────
    MAIN PORTFOLIO PAGE
 ───────────────────────────────── */
 export default function Portfolio() {
@@ -343,11 +395,19 @@ export default function Portfolio() {
 
           {/* Cards Dynamic Grid */}
           {gridProjects.length > 0 ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {gridProjects.map((p) => (
-                <ProjectCard key={p.id} project={p} />
-              ))}
-            </div>
+            active === "Mobile App" ? (
+              <div className="divide-y divide-slate-100">
+                {gridProjects.map((p) => (
+                  <MobileAppRow key={p.id} project={p} />
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {gridProjects.map((p) => (
+                  <ProjectCard key={p.id} project={p} />
+                ))}
+              </div>
+            )
           ) : (
             <div className="flex flex-col items-center justify-center py-24 gap-4 text-center">
               <div className="w-14 h-14 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl">
