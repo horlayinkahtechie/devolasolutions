@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import FinalCTA from "../_components/FinalCTA";
-import { textReviews, screenshotReviews } from "../_data/reviews";
+import ScreenshotGallery from "../_components/ScreenshotGallery";
+import { screenshotStories } from "../_data/reviews";
 
 const Label = ({ text }) => (
   <div className="inline-flex items-center gap-2.5 mb-5">
@@ -20,47 +20,45 @@ const initialsOf = (name) =>
     .join("")
     .toUpperCase();
 
-const ReviewCard = ({ review }) => {
-  const content = (
-    <div className="relative rounded-3xl border border-slate-100 bg-white p-8 flex flex-col justify-between min-h-60 overflow-hidden h-full">
-      <span className="absolute top-3 right-6 text-[6rem] font-black leading-none select-none pointer-events-none text-slate-100">
-        &ldquo;
-      </span>
-      <p className="relative z-10 text-base leading-relaxed font-medium text-slate-800 mb-7">
-        &ldquo;{review.quote}&rdquo;
-      </p>
-      <div className="relative z-10 flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-xs font-black shrink-0">
-            {initialsOf(review.name)}
-          </div>
-          <div>
-            <div className="text-sm font-bold text-slate-900">{review.name}</div>
-            <div className="text-xs text-slate-500 mt-0.5">{review.role}</div>
-          </div>
+const StoryCard = ({ story }) => (
+  <div className="py-12 border-t border-slate-100 first:border-t-0 first:pt-0">
+    <div className="flex items-start justify-between gap-4 flex-wrap mb-5">
+      <div className="flex items-center gap-3 flex-wrap">
+        <div className="w-11 h-11 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center text-sm font-black shrink-0">
+          {initialsOf(story.name)}
         </div>
-        {review.href && (
-          <span className="text-xs font-bold text-[#FF5C00] shrink-0">
-            {review.external ? "Visit site ↗" : "View project →"}
+        <div>
+          <div className="text-base font-bold text-slate-900">{story.name}</div>
+          <div className="text-xs text-slate-500 mt-0.5">{story.role}</div>
+        </div>
+        {story.ongoing && (
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+            Ongoing Partner
           </span>
         )}
       </div>
+      {story.href && (
+        <Link
+          href={story.href}
+          target={story.external ? "_blank" : undefined}
+          rel={story.external ? "noopener noreferrer" : undefined}
+          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5C00] hover:gap-2.5 transition-all duration-200 shrink-0"
+        >
+          {story.external ? "Visit site ↗" : "View case study →"}
+        </Link>
+      )}
     </div>
-  );
 
-  if (!review.href) return content;
+    {story.summary && (
+      <p className="text-sm text-slate-500 leading-relaxed max-w-2xl mb-7">
+        {story.summary}
+      </p>
+    )}
 
-  return (
-    <Link
-      href={review.href}
-      target={review.external ? "_blank" : undefined}
-      rel={review.external ? "noopener noreferrer" : undefined}
-      className="block h-full"
-    >
-      {content}
-    </Link>
-  );
-};
+    <ScreenshotGallery images={story.images} />
+  </div>
+);
 
 const Reviews = () => {
   return (
@@ -83,76 +81,39 @@ const Reviews = () => {
           <h1 className="text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 leading-[1.0] mb-6 max-w-3xl">
             Real Clients.
             <br />
-            <span className="text-[#FF5C00]">Real Results.</span>
+            <span className="text-[#FF5C00]">Real Receipts.</span>
           </h1>
           <p className="text-lg text-slate-500 leading-relaxed max-w-xl">
-            Every review on this page is from a business we have actually
-            built for — most link straight through to the live project or
-            case study so you can see the work for yourself.
+            No typed-up quotes — every story on this page is the actual chat,
+            DM, or payment receipt from a real client. Tap any screenshot to
+            read it full-size.
           </p>
         </div>
       </section>
 
       {/* ══════════════════════════════
-          SCREENSHOT REVIEWS (hidden until populated)
+          SCREENSHOT STORIES
       ══════════════════════════════ */}
-      {screenshotReviews.length > 0 && (
-        <section className="py-16 px-6 md:px-12 border-t border-slate-100 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-12">
-              <Label text="Straight From Clients" />
-              <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 leading-[1.05]">
-                In Their Own Words.
-              </h2>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {screenshotReviews.map((r, i) => (
-                <div
-                  key={i}
-                  className="rounded-2xl border border-slate-100 bg-[#fafafa] overflow-hidden"
-                >
-                  <div className="relative w-full aspect-[4/5] bg-slate-100">
-                    <Image
-                      src={r.image}
-                      alt={`Review from ${r.name}`}
-                      fill
-                      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                      className="object-contain"
-                    />
-                  </div>
-                  {(r.name || r.role) && (
-                    <div className="p-4">
-                      {r.name && (
-                        <div className="text-sm font-bold text-slate-900">{r.name}</div>
-                      )}
-                      {r.role && (
-                        <div className="text-xs text-slate-500 mt-0.5">{r.role}</div>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* ══════════════════════════════
-          TEXT REVIEWS
-      ══════════════════════════════ */}
-      <section className="py-16 px-6 md:px-12 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-12">
-            <Label text="What Clients Say" />
+      <section className="py-4 px-6 md:px-12 border-t border-slate-100 bg-white">
+        <div className="max-w-5xl mx-auto">
+          <div className="pt-12 mb-2">
+            <Label text="Straight From Clients" />
             <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 leading-[1.05]">
-              Real Feedback, Not Stock Quotes.
+              In Their Own Words.
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {textReviews.map((review) => (
-              <ReviewCard key={review.name} review={review} />
-            ))}
-          </div>
+
+          {screenshotStories.length > 0 ? (
+            <div>
+              {screenshotStories.map((story) => (
+                <StoryCard key={story.name} story={story} />
+              ))}
+            </div>
+          ) : (
+            <p className="text-sm text-slate-500 py-12">
+              More client stories are on their way — check back soon.
+            </p>
+          )}
         </div>
       </section>
 

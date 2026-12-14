@@ -12,6 +12,7 @@ import { MdOutlineHandshake, MdTimeline } from "react-icons/md";
 import { BsArrowRight, BsStopwatch, BsShieldCheck } from "react-icons/bs";
 import { HiSparkles } from "react-icons/hi";
 import FinalCTA from "../_components/FinalCTA";
+import ClientStoryShowcase from "../_components/ClientStoryShowcase";
 
 /* ─────────────────────────────────
    SHARED LABEL
@@ -563,106 +564,7 @@ export default function HowWeWork() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          WHAT CLIENTS SAY ABOUT THE PROCESS
-      ══════════════════════════════ */}
-      <section className="py-24 px-6 md:px-12 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-14">
-            <Label text="Client Feedback" />
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-[1.05]">
-              What Clients Say
-              <br />
-              About Working With Us.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {[
-              {
-                quote:
-                  "I love the fact that you are very professional. You communicated effectively and help us achieve all we can't achieve on WordPress",
-                name: "No Lans",
-                role: "Project Manager, Dwelcore",
-                initials: "NL",
-              },
-              {
-                quote:
-                  "The website loads faster compared to our previous website. The image doesn't even take time to load. You also took your time to look into what we want and delivered exactly what we needed",
-                name: "MR Femi",
-                role: "IT Engineer, GTA Hotels Group",
-                initials: "FE",
-              },
-               {
-                quote:
-                  "I love the simplicity of the website design, and how fast you implemented the changes I requested. You also delivered the project on time.",
-                name: "MR Sodiq",
-                role: "CEO, Ayora Tribe Limited",
-                initials: "SO",
-              },
-              {
-                quote:
-                  "I love the UI of my E-commerce website, the payment integration and the admin management system. And the fact I can add products myself.",
-                name: "Adebayo Lola",
-                role: "CEO, LolasElan",
-                initials: "AL",
-                dark: true,
-              },
-
-              ,
-               {
-                quote:
-                  "I was referred to you by Mr. Vincent and honestly, you did not disappoint. The logo design was amazing and the website is very responsive. I love the fact that you are very professional and you delivered on time.",
-                name: "Yordson Apartments",
-                role: "CEO, Yordson Apartments",
-                initials: "SO",
-              },
-              {
-                quote:
-                  "I love how fast you deliver the project and how everything works. I also love your fast response time.",
-                name: "AMZ",
-                role: "CEO, Amazon World",
-                initials: "AZ",
-              },
-            ].map((t) => (
-              <div
-                key={t.name}
-                className={`rounded-3xl border p-8 flex flex-col justify-between min-h-56 relative overflow-hidden ${t.dark ? "bg-slate-900 border-slate-800" : "bg-white border-slate-100"}`}
-              >
-                <span
-                  className={`absolute top-4 right-6 text-[6rem] font-black leading-none select-none pointer-events-none ${t.dark ? "text-slate-800" : "text-slate-100"}`}
-                >
-                  &ldquo;
-                </span>
-                <p
-                  className={`relative z-10 text-sm font-medium leading-relaxed mb-8 ${t.dark ? "text-slate-300" : "text-slate-700"}`}
-                >
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="relative z-10 flex items-center gap-3">
-                  <div
-                    className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${t.dark ? "bg-slate-700 text-slate-300" : "bg-slate-100 text-slate-500"}`}
-                  >
-                    {t.initials}
-                  </div>
-                  <div>
-                    <div
-                      className={`text-sm font-bold ${t.dark ? "text-white" : "text-slate-900"}`}
-                    >
-                      {t.name}
-                    </div>
-                    <div
-                      className={`text-xs ${t.dark ? "text-slate-500" : "text-slate-400"}`}
-                    >
-                      {t.role}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <ClientStoryShowcase />
 
       {/* ══════════════════════════════
           FAQ

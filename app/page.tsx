@@ -11,7 +11,7 @@ import FAQs from "./_components/FAQs";
 import Portfolio from "./_components/Portfolio";
 import Footer from "./_components/Footer";
 import About from "./_components/About";
-import Testimonials from "./_components/Testimonials";
+import ClientStoryShowcase from "./_components/ClientStoryShowcase";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://devolasolutions.com"),
@@ -138,7 +138,7 @@ export default function Home() {
       <About />
       <SolutionsCatalog />
       <FAQs />
-      <Testimonials />
+      <ClientStoryShowcase fixedHref="/portfolio/dwelcore" />
       <FinalCTA />
 
       <Footer />

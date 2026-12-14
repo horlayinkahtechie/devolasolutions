@@ -4,6 +4,7 @@ import { BsArrowRight, BsCheckLg } from "react-icons/bs";
 import { BiCreditCard, BiWorld, BiShield } from "react-icons/bi";
 import FinalCTA from "../_components/FinalCTA";
 import FaqSchema from "../_components/FaqSchema";
+import ClientStoryShowcase from "../_components/ClientStoryShowcase";
 import {
   getSolution,
   getTierDisplayPrice,
@@ -144,10 +145,6 @@ export default async function EcommerceWebsiteDevelopment() {
     .map((s) => ({ ...s, project: projects.find((p) => p.slug === s.slug) }))
     .filter((s) => s.project)
     .map((s) => ({ ...s, ...resolveHref(s.project) }));
-
-  const testimonials = showcaseProjects
-    .map((s) => s.project.caseStudy?.testimonial)
-    .filter(Boolean);
 
   const flagshipCaseStudyProjects = flagshipCaseStudies
     .map((c) => ({ ...c, project: projects.find((p) => p.slug === c.slug) }))
@@ -429,55 +426,7 @@ export default async function EcommerceWebsiteDevelopment() {
         </section>
       )}
 
-      {/* ══════════════════════════════
-          REVIEWS
-      ══════════════════════════════ */}
-      {testimonials.length > 0 && (
-        <section className="py-20 px-6 md:px-12 border-t border-slate-100 bg-white">
-          <div className="max-w-7xl mx-auto">
-            <div className="mb-12">
-              <Label text="What Clients Say" />
-              <h2 className="text-3xl md:text-4xl font-black tracking-tight text-slate-900 leading-[1.05]">
-                Real Feedback, Not Stock Quotes.
-              </h2>
-            </div>
-            <div className="grid sm:grid-cols-2 gap-6">
-              {testimonials.map((t) => (
-                <div
-                  key={t.name}
-                  className="relative rounded-3xl border border-slate-100 bg-[#fafafa] p-8 overflow-hidden"
-                >
-                  <span className="absolute top-2 right-6 text-[5rem] font-black leading-none select-none pointer-events-none text-slate-200">
-                    &ldquo;
-                  </span>
-                  <p className="relative z-10 text-base leading-relaxed font-medium text-slate-800 mb-7">
-                    &ldquo;{t.quote}&rdquo;
-                  </p>
-                  <div className="relative z-10 flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-full bg-white border border-slate-200 text-slate-500 flex items-center justify-center text-xs font-black shrink-0">
-                      {t.name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()}
-                    </div>
-                    <div>
-                      <div className="text-sm font-bold text-slate-900">{t.name}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">{t.role}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex items-center justify-center">
-              <Link
-                href="/reviews"
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF5C00] hover:gap-2.5 transition-all duration-200 group"
-              >
-                See All Reviews
-                <span className="group-hover:translate-x-0.5 transition-transform duration-200">→</span>
-              </Link>
-            </div>
-          </div>
-        </section>
-      )}
+      <ClientStoryShowcase />
 
       {/* ══════════════════════════════
           BOOK A CALL

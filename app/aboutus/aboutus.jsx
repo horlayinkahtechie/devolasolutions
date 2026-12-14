@@ -19,6 +19,7 @@ import {
 } from "react-icons/si";
 import { TbAutomation } from "react-icons/tb";
 import FinalCTA from "../_components/FinalCTA";
+import ClientStoryShowcase from "../_components/ClientStoryShowcase";
 import { BsLightningChargeFill, BsBank } from "react-icons/bs";
 import { GiGlobe } from "react-icons/gi";
 import { HiOutlineDocumentText } from "react-icons/hi";
@@ -197,45 +198,6 @@ const achievements = [
     bg: "bg-slate-900",
     text: "text-white",
     sub: "text-slate-500",
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "“The website loads faster compared to our previous website. The image doesn't even take time to load. You also took your time to look into what we want and delivered exactly what we needed.",
-    name: "Mr Femi",
-    role: "IT Engineer, GTA Hotel",
-    initials: "FE",
-    card: "bg-white border-slate-100",
-    text: "text-slate-900",
-    muted: "text-slate-500",
-    deco: "text-slate-100",
-    avatar: "bg-slate-100 text-slate-500",
-  },
-  {
-    quote:
-      "I love the UI of my E-commerce website, the payment integration and the admin management system. And the fact I can add products myself. And also the support of multiple currencies.",
-    name: "Olusanya Rofiat",
-    role: "Founder, That Local Girl",
-    initials: "OR",
-    card: "bg-slate-900 border-slate-800",
-    text: "text-white",
-    muted: "text-slate-400",
-    deco: "text-slate-800",
-    avatar: "bg-slate-800 text-slate-300",
-  },
-  {
-    quote:
-      "From business registration to a full web presence, they handled everything. Professional, fast, and reliable.",
-    name: "Yusroh",
-    role: "CEO, Laide Lux Hub",
-    initials: "EN",
-    card: "bg-[#FF5C00] border-orange-400/20",
-    text: "text-white",
-    muted: "text-orange-100",
-    deco: "text-orange-400/20",
-    avatar: "bg-white/20 text-white",
   },
 ];
 
@@ -621,81 +583,7 @@ export default function Aboutus() {
         </div>
       </section>
 
-      {/* ════════════════════════════════════
-          8. TESTIMONIALS
-      ════════════════════════════════════ */}
-      <section className="py-24 px-6 md:px-12 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-8">
-            <div>
-              <SectionLabel text="Testimonials" />
-              <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-[1.05]">
-                Kind Words
-                <br />
-                From Clients
-              </h2>
-            </div>
-            <p className="text-slate-500 max-w-xs leading-relaxed">
-              Don&apos;t take our word for it — hear from the businesses
-              we&apos;ve helped grow.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {testimonials.map((t) => (
-              <div
-                key={t.name}
-                className={`relative rounded-3xl border ${t.card} p-8 flex flex-col justify-between min-h-64 overflow-hidden`}
-              >
-                <span
-                  className={`absolute top-4 right-6 text-[7rem] font-black leading-none select-none pointer-events-none ${t.deco}`}
-                >
-                  &ldquo;
-                </span>
-                <p
-                  className={`relative z-10 text-base leading-relaxed font-medium ${t.text} mb-10`}
-                >
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="relative z-10">
-                  <div className="flex gap-0.5 mb-4">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <span key={i} className="text-[#FF5C00] text-sm">
-                        ★
-                      </span>
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black shrink-0 ${t.avatar}`}
-                    >
-                      {t.initials}
-                    </div>
-                    <div>
-                      <div className={`text-sm font-bold ${t.text}`}>
-                        {t.name}
-                      </div>
-                      <div className={`text-xs mt-0.5 ${t.muted}`}>
-                        {t.role}
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex items-center justify-center">
-            <Link
-              href="/reviews"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF5C00] hover:gap-2.5 transition-all duration-200 group"
-            >
-              See All Reviews
-              <span className="group-hover:translate-x-0.5 transition-transform duration-200">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClientStoryShowcase />
 
       {/* ════════════════════════════════════
           9. PROCESS / WORKFLOW

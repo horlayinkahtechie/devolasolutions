@@ -15,6 +15,7 @@ import { BsStars, BsPrinter, BsPhone } from "react-icons/bs";
 import { HiSparkles } from "react-icons/hi";
 import FAQs from "../../_components/FAQs";
 import FinalCTA from "../../_components/FinalCTA";
+import ClientStoryShowcase from "../../_components/ClientStoryShowcase";
 import { formatPriceItem } from "../../_lib/currency";
 import { getServerCurrency } from "../../_lib/currency-server";
 import { SiCanva, SiFigma } from "react-icons/si";
@@ -268,23 +269,6 @@ const designVsDiy = [
     factor: "Perception",
     diy: "Looks DIY — prospects notice",
     us: "Builds trust & justifies premium pricing",
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "Our rebrand changed everything. Clients started complimenting our look before we even pitched them. Devola gave us something I didn&apos;t know we were missing.",
-    name: "Tunde Okafor",
-    role: "Co-founder, Greenleaf Consulting",
-    initials: "TO",
-  },
-  {
-    quote:
-      "The pitch deck they designed helped us close our pre-seed round. Investors kept commenting on how professional it looked. Worth every naira.",
-    name: "Adaeze Nnamdi",
-    role: "CEO, PocketHealth NG",
-    initials: "AN",
   },
 ];
 
@@ -780,58 +764,7 @@ export default async function GraphicDesign() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          TESTIMONIALS
-      ══════════════════════════════ */}
-      <section className="py-24 px-6 md:px-12 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-14">
-            <Label text="Client Results" />
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-[1.05]">
-              Real Brands.
-              <br />
-              Real Impact.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {testimonials.map((t) => (
-              <div
-                key={t.name}
-                className="bg-white rounded-3xl border border-slate-100 p-8 flex flex-col justify-between min-h-56 relative overflow-hidden"
-              >
-                <span className="absolute top-4 right-6 text-[6rem] font-black leading-none text-slate-100 select-none pointer-events-none">
-                  &ldquo;
-                </span>
-                <p className="relative z-10 text-base text-slate-700 font-medium leading-relaxed mb-8">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="relative z-10 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-xs font-black text-slate-500 shrink-0">
-                    {t.initials}
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-slate-900">
-                      {t.name}
-                    </div>
-                    <div className="text-xs text-slate-400">{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex items-center justify-center">
-            <Link
-              href="/reviews"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF5C00] hover:gap-2.5 transition-all duration-200 group"
-            >
-              See All Reviews
-              <span className="group-hover:translate-x-0.5 transition-transform duration-200">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClientStoryShowcase />
 
       {/* ══════════════════════════════
           FAQs (defaults to Graphic Design tab)

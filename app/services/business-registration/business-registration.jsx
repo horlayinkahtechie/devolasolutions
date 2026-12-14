@@ -16,6 +16,7 @@ import { FaHandshake, FaUniversity } from "react-icons/fa";
 import { BiTime } from "react-icons/bi";
 import FAQs from "../../_components/FAQs";
 import FinalCTA from "../../_components/FinalCTA";
+import ClientStoryShowcase from "../../_components/ClientStoryShowcase";
 import { formatPriceItem } from "../../_lib/currency";
 import { getServerCurrency } from "../../_lib/currency-server";
 
@@ -251,23 +252,6 @@ const diyVsDevola = [
     factor: "Ongoing compliance",
     diy: "Easy to miss annual returns & renewals",
     us: "We track and remind you of every deadline",
-  },
-];
-
-const testimonials = [
-  {
-    quote:
-      "I tried doing it myself for two months and kept getting errors on the CAC portal. Devola sorted it out in under a week. Wish I'd come to them first.",
-    name: "Chiamaka Obi",
-    role: "Founder, Obi Catering Services",
-    initials: "CO",
-  },
-  {
-    quote:
-      "They registered our LLC, sorted the TIN, and even walked us through opening the corporate account. Everything under one roof. Absolute professionals.",
-    name: "Seun Adegoke",
-    role: "CEO, Trenova Logistics",
-    initials: "SA",
   },
 ];
 
@@ -828,58 +812,7 @@ export default async function BusinessRegistration() {
         </div>
       </section>
 
-      {/* ══════════════════════════════
-          TESTIMONIALS
-      ══════════════════════════════ */}
-      <section className="py-24 px-6 md:px-12 border-t border-slate-100">
-        <div className="max-w-7xl mx-auto">
-          <div className="mb-14">
-            <Label text="Client Stories" />
-            <h2 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900 leading-[1.05]">
-              Real Businesses.
-              <br />
-              Now Fully Legal.
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {testimonials.map((t) => (
-              <div
-                key={t.name}
-                className="bg-white rounded-3xl border border-slate-100 p-8 flex flex-col justify-between min-h-56 relative overflow-hidden"
-              >
-                <span className="absolute top-4 right-6 text-[6rem] font-black leading-none text-slate-100 select-none pointer-events-none">
-                  &ldquo;
-                </span>
-                <p className="relative z-10 text-base text-slate-700 font-medium leading-relaxed mb-8">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-                <div className="relative z-10 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-slate-100 flex items-center justify-center text-xs font-black text-slate-500 shrink-0">
-                    {t.initials}
-                  </div>
-                  <div>
-                    <div className="text-sm font-bold text-slate-900">
-                      {t.name}
-                    </div>
-                    <div className="text-xs text-slate-400">{t.role}</div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-10 flex items-center justify-center">
-            <Link
-              href="/reviews"
-              className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF5C00] hover:gap-2.5 transition-all duration-200 group"
-            >
-              See All Reviews
-              <span className="group-hover:translate-x-0.5 transition-transform duration-200">→</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      <ClientStoryShowcase />
 
       {/* ══════════════════════════════
           FAQs (defaults to Business Registration tab)
