@@ -51,6 +51,15 @@ const ProjectCardContent = ({ project }) => (
         </span>
         <StatusBadge status={project.status} />
       </div>
+
+      {/* Mobile apps get a floating "link" pill over the phone mockup —
+          the whole card is already clickable, this just makes that visible
+          right where the app screenshot is. */}
+      {project.type === "mobile" && (
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1.5 text-[11px] font-bold text-slate-700 shadow-sm">
+          Link <span className="text-[#FF5C00]">→</span>
+        </span>
+      )}
     </div>
 
     {/* Description Box */}
@@ -131,6 +140,15 @@ const FeaturedCardContent = ({ project }) => (
       <div className="absolute top-3 right-3 bg-slate-900 text-white rounded-full px-2.5 py-1 text-[10px] font-black uppercase tracking-widest">
         Featured
       </div>
+
+      {/* Mobile apps get a floating "link" pill over the phone mockup —
+          the whole card is already clickable, this just makes that visible
+          right where the app screenshot is. */}
+      {project.type === "mobile" && (
+        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-full px-3 py-1.5 text-[11px] font-bold text-slate-700 shadow-sm">
+          Link <span className="text-[#FF5C00]">→</span>
+        </span>
+      )}
     </div>
 
     {/* Info Container */}
