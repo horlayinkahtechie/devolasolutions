@@ -669,7 +669,7 @@ export const projects = [
     type: "mobile",
     tools: "React Native · Node.js · Firebase",
     desc: "An all-in-one campus social network for Nigerian students.",
-    image: "/campfleet.png",
+    image: "/campfleet.jpeg",
     screenBg: "bg-slate-200",
     tag: "bg-slate-100 text-slate-600",
     year: "2026",
