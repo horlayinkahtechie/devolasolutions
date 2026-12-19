@@ -23,31 +23,39 @@ export const screenshotStories = [
       "A home-building platform in the US that reached out after finding our portfolio, asking us to rebuild their WordPress store into a fully custom e-commerce experience. Still an active client today — we're shipping new features and security updates for them as we go.",
     images: [
       {
-        src: "/reviews/dwelcore/01-first-contact.jpg",
+        src: "/reviews/dwelcore/01-proposal-sent.jpg",
+        alt: "WhatsApp message sending the Devola Solutions proposal document to the client",
+      },
+      {
+        src: "/reviews/dwelcore/02-first-payment.jpg",
+        alt: "Bank transfer receipt for the project's first payment, confirmed over WhatsApp",
+      },
+      {
+        src: "/reviews/dwelcore/03-first-contact.jpg",
         alt: "Instagram DM from the client reaching out after seeing our portfolio, asking for help improving their home-building e-commerce platform ahead of launch",
       },
       {
-        src: "/reviews/dwelcore/02-progress-checkin.jpg",
+        src: "/reviews/dwelcore/04-progress-checkin.jpg",
         alt: "WhatsApp check-in during the build — the client approving progress and already planning the next project together",
       },
       {
-        src: "/reviews/dwelcore/03-scope-update.jpg",
+        src: "/reviews/dwelcore/05-scope-update.jpg",
         alt: "WhatsApp message confirming the scope and cost for a round of homepage updates",
       },
       {
-        src: "/reviews/dwelcore/04-second-payment.jpg",
+        src: "/reviews/dwelcore/06-second-payment.jpg",
         alt: "Bank transfer receipt for the project's second payment",
       },
       {
-        src: "/reviews/dwelcore/05-final-payment.jpg",
+        src: "/reviews/dwelcore/07-final-payment.jpg",
         alt: "Bank transfer receipt for the final payment, with the client's thank-you message",
       },
       {
-        src: "/reviews/dwelcore/06-post-launch-fix.jpg",
+        src: "/reviews/dwelcore/08-post-launch-fix.jpg",
         alt: "Post-launch WhatsApp message once Google Ads traffic started, requesting a live pricing fix",
       },
       {
-        src: "/reviews/dwelcore/07-qa-feedback.jpg",
+        src: "/reviews/dwelcore/09-qa-feedback.jpg",
         alt: "Detailed QA feedback from the client confirming tracking is working and listing the next round of fixes",
       },
     ],

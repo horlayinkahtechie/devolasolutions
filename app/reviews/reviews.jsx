@@ -117,7 +117,7 @@ const Reviews = () => {
         </div>
       </section>
 
-      <FinalCTA />
+      <FinalCTA hideReviewsCTA />
     </div>
   );
 };
