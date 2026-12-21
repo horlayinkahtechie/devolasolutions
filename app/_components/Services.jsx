@@ -1,6 +1,4 @@
 import { BiGlobe, BiPhone } from "react-icons/bi";
-import { HiOutlineDocumentText } from "react-icons/hi";
-import { MdOutlineDesignServices } from "react-icons/md";
 import Link from "next/link";
 import ExpandableList from "./ExpandableList";
 
@@ -32,34 +30,6 @@ const services = [
     scheme: "orange",
     link: "/services/app-development",
     pricingLink: "/pricing/mobile-development",
-  },
-  {
-    num: "03",
-    title: "Graphic Design",
-    desc: "100% custom design — no templates. Logos, decks, social media, and full brand identities.",
-    types: [
-      "Brand Identity", "Logo Design", "Social Media Graphics",
-      "Pitch Decks", "UI/UX Design", "Print & Marketing",
-      "Packaging Design", "Infographics", "Motion & Animation",
-    ],
-    icon: <MdOutlineDesignServices />,
-    scheme: "dark",
-    link: "/services/graphic-design",
-    pricingLink: "/pricing/graphic-design",
-  },
-  {
-    num: "04",
-    title: "Business Registration",
-    desc: "CAC registration handled end to end — no office visits, no jargon, no rejected filings.",
-    types: [
-      "Sole Proprietorship", "Limited Liability (LLC)", "NGO / Non-Profit",
-      "Partnership", "Private Ltd Company", "TIN Registration",
-      "SCUML Enrolment", "Annual Returns", "Trademark Filing",
-    ],
-    icon: <HiOutlineDocumentText />,
-    scheme: "light",
-    link: "/services/business-registration",
-    pricingLink: "/pricing/business-registration",
   },
 ];
 

@@ -9,8 +9,6 @@ import CurrencyToggle from "./CurrencyToggle";
 const pricingLinks = [
   { name: "Web Development", href: "/pricing/web-development" },
   { name: "Mobile Development", href: "/pricing/mobile-development" },
-  { name: "Graphic Design", href: "/pricing/graphic-design" },
-  { name: "Business Registration", href: "/pricing/business-registration" },
 ];
 
 const Navbar = () => {

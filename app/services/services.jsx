@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { BiGlobe, BiMobile, BiPhone, BiSupport } from "react-icons/bi";
-import { MdOutlineDesignServices, MdAllInclusive } from "react-icons/md";
+import { MdAllInclusive } from "react-icons/md";
 import { HiOutlineDocumentText } from "react-icons/hi";
 import Portfolio from "../_components/Portfolio";
 import FAQs from "../_components/FAQs";
@@ -81,54 +81,6 @@ const services = [
     serviceLink: "/services/app-development",
     servicePricingLink: "/pricing/mobile-development",
   },
-  {
-    num: "03",
-    icon: <MdOutlineDesignServices />,
-    title: "Graphic & UI/UX Design",
-    tagline: "Every pixel purposeful.",
-    desc: "From full brand identities to polished product interfaces, we design with clarity and intention. We deliver assets you own, source files included, no strings attached.",
-    features: [
-      "Logo & brand identity systems",
-      "UI/UX design (Figma, interactive prototypes)",
-      "Social media graphics & templates",
-      "Pitch decks & presentations",
-      "Print-ready materials (flyers, brochures)",
-      "3 revision rounds included as standard",
-    ],
-    iconBg: "bg-white/10 text-white",
-    tag: "bg-slate-700 text-slate-300",
-    card: "bg-slate-900 border-slate-800",
-    text: "text-white",
-    muted: "text-slate-400",
-    numColor: "text-slate-500",
-    featureDot: "bg-slate-500",
-    serviceLink: "/services/graphic-design",
-    servicePricingLink: "/pricing/graphic-design",
-  },
-  {
-    num: "04",
-    icon: <HiOutlineDocumentText />,
-    title: "Business Registration",
-    tagline: "Get legal. Get credible. Get growing.",
-    desc: "We handle CAC registration end-to-end so you can focus on your business. From name reservation to certificate issuance, we manage the paperwork, you manage the vision.",
-    features: [
-      "CAC business name & company registration",
-      "Sole proprietorship, LLC & NGO setup",
-      "Tax Identification Number (TIN) registration",
-      "SCUML enrolment & compliance support",
-      "Corporate bank account guidance",
-      "Post-registration document filing",
-    ],
-    iconBg: "bg-orange-50 text-[#FF5C00]",
-    tag: "bg-orange-50 text-[#FF5C00]",
-    card: "bg-white border-slate-100",
-    text: "text-slate-900",
-    muted: "text-slate-500",
-    numColor: "text-slate-400",
-    featureDot: "bg-[#FF5C00]",
-    serviceLink: "/services/business-registration",
-    servicePricingLink: "/pricing/business-registration",
-  },
 ];
 
 const whyReasons = [
@@ -147,7 +99,7 @@ const whyReasons = [
   {
     icon: <MdAllInclusive />,
     title: "True End-to-End Service",
-    desc: "Design, development, mobile, branding, and registration, one team for your entire digital journey.",
+    desc: "Design, development, and mobile — one team for your entire digital journey.",
     featured: false,
   },
   {
@@ -346,7 +298,7 @@ export default function ServicesPage() {
                   <Link
                     href={s.serviceLink}
                     className={`inline-flex items-center gap-2 font-bold text-sm px-6 py-3 rounded-full transition-all duration-300 ${
-                      s.num === "01" || s.num === "04"
+                      s.num === "01"
                         ? "bg-slate-900 text-white hover:bg-[#FF5C00]"
                         : "bg-white/15 text-white hover:bg-white/25 border border-white/20"
                     }`}

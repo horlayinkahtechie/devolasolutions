@@ -55,58 +55,6 @@ const faqData = {
       a: "Yes. We offer maintenance packages covering OS compatibility updates, bug fixes, performance monitoring, and incremental feature releases after your initial launch.",
     },
   ],
-  "Graphic Design": [
-    {
-      q: "What design services do you offer?",
-      a: "We cover brand identity (logo, colour palette, typography), UI/UX design, social media graphics, pitch decks, flyers, and print-ready materials.",
-    },
-    {
-      q: "Will I own the final design files?",
-      a: "Yes, you receive full ownership of all deliverables in multiple formats (PDF, PNG, SVG) plus the editable source files (Figma or Adobe Illustrator/Photoshop).",
-    },
-    {
-      q: "How many revision rounds are included?",
-      a: "Our standard packages include three rounds of revisions. Additional rounds are available at an agreed rate if you need more iterations before final approval.",
-    },
-    {
-      q: "How long does a brand identity project take?",
-      a: "A complete brand identity — logo, colour system, typography, and basic brand guide — typically takes 2–4 weeks from approved brief to final delivery.",
-    },
-    {
-      q: "What do you need from me to get started?",
-      a: "A brief covering your brand story, target audience, competitor references, and any style preferences. The more context you give us, the more accurately we can capture your vision on the first pass.",
-    },
-  ],
-  "Business Registration": [
-    {
-      q: "What types of businesses can you register?",
-      a: "We handle CAC registration for sole proprietorships, limited liability companies (LLCs), and NGOs across Nigeria. We can advise on the best structure for your goals.",
-    },
-    {
-      q: "How long does registration take?",
-      a: "CAC registration typically takes 3–7 business days after all required documents have been submitted and verified. Delays are rare but can occur during peak periods at the CAC.",
-    },
-    {
-      q: "What documents do I need to provide?",
-      a: "You'll need a valid ID (NIN, international passport, or driver's licence), your preferred business name options (we check availability), a registered business address, and details of all directors or shareholders.",
-    },
-    {
-      q: "Do you help with post-registration compliance?",
-      a: "Yes. After incorporation we can assist with Tax Identification Number (TIN) registration, SCUML enrolment, opening a corporate bank account, and other regulatory requirements.",
-    },
-    {
-      q: "How much does business registration cost?",
-      a: "Our service fees vary by business type and share capital. Government filing fees are charged separately at cost with no markup. Reach out for a tailored quote.",
-    },
-    {
-      q: "Can a foreigner register a business in Nigeria?",
-      a: "Yes, though the requirements differ slightly (such as higher share capital requirements for certain industries). We can guide you through the process of foreign participation and business permits.",
-    },
-    {
-      q: "What happens if my preferred business name is already taken?",
-      a: "We perform a preliminary search before filings. If your first choice is taken, we'll help you brainstorm variations or similar names that are legally available and still reflect your brand.",
-    },
-  ],
 };
 
 const tabs = Object.keys(faqData);

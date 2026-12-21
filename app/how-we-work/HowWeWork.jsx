@@ -242,16 +242,6 @@ const serviceTimelines = [
     timeline: "12–16 weeks",
     phases: ["Discovery", "UX Arch", "UI Design", "Build", "QA", "Store Sub."],
   },
-  {
-    service: "Brand Identity",
-    timeline: "2–3 weeks",
-    phases: ["Brief", "Mood Board", "Concepts", "Refinement", "Delivery"],
-  },
-  {
-    service: "Business Registration",
-    timeline: "3–7 days",
-    phases: ["Name Search", "Documents", "Filing", "CAC Review", "Certificate"],
-  },
 ];
 
 export default function HowWeWork() {

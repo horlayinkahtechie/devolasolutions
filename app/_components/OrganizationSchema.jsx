@@ -32,8 +32,6 @@ export default function OrganizationSchema() {
     makesOffer: [
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Web Development" } },
       { "@type": "Offer", itemOffered: { "@type": "Service", name: "Mobile App Development" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Graphic Design" } },
-      { "@type": "Offer", itemOffered: { "@type": "Service", name: "Business Registration" } },
     ],
   };
 

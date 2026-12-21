@@ -22,7 +22,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Devola Solutions — Web, Mobile & Business Growth Agency",
   description:
-    "We build fast websites and mobile apps, and handle business registration for African businesses. Based in Lagos, Nigeria — working remotely with clients across Nigeria, the US, UK, Canada, Germany, the Netherlands and Spain.",
+    "We build fast websites and mobile apps for African businesses. Based in Lagos, Nigeria — working remotely with clients across Nigeria, the US, UK, Canada, Germany, the Netherlands and Spain.",
   // Drop the code Search Console gives you (Settings > Ownership verification
   // > HTML tag > just the content="..." value) into GOOGLE_SITE_VERIFICATION
   // in .env.local — no code change needed when you set it up.

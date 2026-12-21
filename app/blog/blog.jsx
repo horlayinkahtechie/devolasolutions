@@ -58,8 +58,8 @@ export default async function Blog({ searchParams }) {
             The Devola <span className="text-[#FF5C00]">Blog</span>
           </h1>
           <p className="text-lg text-slate-500 leading-relaxed max-w-xl">
-            Practical guides on web development, mobile apps, design, and
-            business registration — written from real projects, not theory.
+            Practical guides on web development, mobile apps, and design —
+            written from real projects, not theory.
           </p>
         </div>
       </section>

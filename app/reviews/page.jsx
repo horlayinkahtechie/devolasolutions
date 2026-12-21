@@ -7,7 +7,7 @@ export const metadata = {
   metadataBase: new URL("https://devolasolutions.com"),
   title: "Client Reviews | Devola Solutions",
   description:
-    "Real reviews from real Devola Solutions clients — websites, mobile apps, branding, and business registration. Most reviews link straight through to the live project or case study.",
+    "Real reviews from real Devola Solutions clients — websites and mobile apps. Most reviews link straight through to the live project or case study.",
   keywords: [
     "Devola Solutions reviews",
     "Devola Solutions client testimonials",

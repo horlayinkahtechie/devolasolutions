@@ -16,7 +16,7 @@ import ClientStoryShowcase from "./_components/ClientStoryShowcase";
 export const metadata: Metadata = {
   metadataBase: new URL("https://devolasolutions.com"),
   title: "Devola Solutions | Hire a Web & Mobile App Developer in Nigeria",
-  description: `Hire Devola Solutions to build your website or mobile app — a full-stack Nigerian dev team building fast websites, iOS & Android apps, brand identities, and handling CAC business registration at fixed, transparent prices. Serving clients across ${internationalReach}.`,
+  description: `Hire Devola Solutions to build your website or mobile app — a full-stack Nigerian dev team building fast websites and iOS & Android apps at fixed, transparent prices. Serving clients across ${internationalReach}.`,
   keywords: [
     "hire web developer Nigeria",
     "hire mobile app developer Nigeria",
@@ -28,8 +28,6 @@ export const metadata: Metadata = {
     "mobile app development company Nigeria",
     "website developer Lagos",
     "app developer Lagos",
-    "graphic design Nigeria",
-    "CAC business registration Nigeria",
     "affordable website Nigeria",
     "e-commerce website Nigeria",
     "Nigeria tech company",
@@ -79,7 +77,6 @@ export const metadata: Metadata = {
     "web app developer",
     "SaaS developer Nigeria",
     "UI UX design agency",
-    "logo and branding designer",
     "website and app development company",
     "who builds websites and apps",
     "full service digital agency",
@@ -112,7 +109,7 @@ export const metadata: Metadata = {
     url: "https://devolasolutions.com",
     siteName: "Devola Solutions",
     title: "Devola Solutions | Hire a Web & Mobile App Developer in Nigeria",
-    description: `Nigeria's full-stack digital agency — hire us for websites, apps, branding & business registration under one roof. Fixed prices, no hidden fees. Working remotely with clients across ${internationalReach}.`,
+    description: `Nigeria's full-stack digital agency — hire us for websites & apps under one roof. Fixed prices, no hidden fees. Working remotely with clients across ${internationalReach}.`,
     locale: "en_NG",
     alternateLocale: alternateLocales,
   },
@@ -120,7 +117,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Hire a Web & Mobile App Developer | Devola Solutions Nigeria",
     description:
-      "Websites · Mobile apps · Brand identity · CAC Registration. Fixed prices, Nigerian team, world-class delivery — serving Nigeria, the US, UK, Canada, Germany, the Netherlands and Spain.",
+      "Websites · Mobile apps. Fixed prices, Nigerian team, world-class delivery — serving Nigeria, the US, UK, Canada, Germany, the Netherlands and Spain.",
     creator: "@devolasolutions",
     site: "@devolasolutions",
   },

@@ -1,12 +1,8 @@
 import Link from "next/link";
-import { BsCheckLg, BsArrowRight } from "react-icons/bs";
-import { BiGlobe, BiFile } from "react-icons/bi";
-import { MdOutlineDesignServices } from "react-icons/md";
+import { BiGlobe } from "react-icons/bi";
 import FinalCTA from "../_components/FinalCTA";
 import SolutionsCatalog from "../_components/SolutionsCatalog";
 import OwnershipNote from "../_components/OwnershipNote";
-import { formatPriceItem } from "../_lib/currency";
-import { getServerCurrency } from "../_lib/currency-server";
 
 const Label = ({ text }) => (
   <div className="inline-flex items-center gap-2.5 mb-5">
@@ -19,122 +15,6 @@ const Label = ({ text }) => (
 
 const quickNav = [
   { id: "solutions", icon: <BiGlobe />, label: "Websites & Apps" },
-  { id: "design", icon: <MdOutlineDesignServices />, label: "Graphic Design" },
-  { id: "reg", icon: <BiFile />, label: "Business Registration" },
-];
-
-/* Graphic Design and Business Registration aren't in the website/app type
-   catalog (SolutionsCatalog) below — their tiers ARE the type (Essential vs.
-   Brand Identity vs. Full Suite; Sole Proprietorship vs. LLC vs. NGO), so they
-   stay here as dedicated pricing blocks. Web Development and Mobile App
-   Development used to have a generic Starter/Business/Enterprise block here
-   too, but that's been replaced by the per-type catalog below — a real fixed
-   price per website/app type instead of a made-up generic package. */
-const packagedServices = [
-  {
-    id: "design",
-    icon: <MdOutlineDesignServices />,
-    iconBg: "bg-purple-50 text-purple-600",
-    label: "Graphic Design",
-    tagline: "100% custom. No templates.",
-    tiers: [
-      {
-        tier: "Essential",
-        priceNGN: 35000,
-        pricePrefix: "From ",
-        highlight: false,
-        features: [
-          "1 design deliverable",
-          "2 initial concepts",
-          "2 revision rounds",
-          "Jpeg formats",
-          "Source files included",
-          "Result in 2 days",
-        ],
-      },
-      {
-        tier: "Brand Identity",
-        priceNGN: 100000,
-        pricePrefix: "From ",
-        highlight: true,
-        features: [
-          "Logo (primary + variations)",
-          "Colour palette & typography",
-          "Brand guideline document",
-          "Business card design",
-          "Fliers",
-          "Invitation card",
-          "Social media kit",
-          "3 months support",
-        ],
-      },
-      {
-        tier: "Full Suite",
-        customPrice: "Custom Quote",
-        highlight: false,
-        features: [
-          "Full brand identity",
-          "UI/UX design (Figma)",
-          "Print & marketing suite",
-          "Social media templates",
-          "Monthly design retainer",
-          "Priority turnaround",
-        ],
-      },
-    ],
-    link: "/pricing/graphic-design",
-    serviceLink: "/services/graphic-design",
-  },
-  {
-    id: "reg",
-    icon: <BiFile />,
-    iconBg: "bg-green-50 text-green-600",
-    label: "Business Registration",
-    tagline: "CAC-registered. 100% remote.",
-    tiers: [
-      {
-        tier: "Sole Proprietorship",
-        priceNGN: 25000,
-        pricePrefix: "From ",
-        highlight: false,
-        features: [
-          "Name availability search",
-          "CAC filing & submission",
-          "Certificate of registration",
-          "TIN registration",
-          "3–5 day turnaround",
-        ],
-      },
-      {
-        tier: "LLC",
-        priceNGN: 80000,
-        pricePrefix: "From ",
-        highlight: true,
-        features: [
-          "Full CAC incorporation",
-          "Mem & Arts of Association",
-          "Share certificates",
-          "TIN + SCUML",
-          "Bank account guidance",
-        ],
-      },
-      {
-        tier: "NGO / Non-Profit",
-        priceNGN: 120000,
-        pricePrefix: "From ",
-        highlight: false,
-        features: [
-          "Incorporated Trustees",
-          "CAC IT 1 filing",
-          "TIN registration",
-          "SCUML enrolment",
-          "Compliance checklist",
-        ],
-      },
-    ],
-    link: "/pricing/business-registration",
-    serviceLink: "/services/business-registration",
-  },
 ];
 
 const guarantees = [
@@ -156,8 +36,7 @@ const guarantees = [
   },
 ];
 
-export default async function Pricing() {
-  const currency = await getServerCurrency();
+export default function Pricing() {
   return (
     <div className="bg-[#fafafa]">
       {/* ══════════════════════════════
@@ -233,124 +112,6 @@ export default async function Pricing() {
         heading="Website & App Pricing by Type"
         subheading="Every website and mobile-app type below has a fixed starting price and a full feature breakdown on its own page — no forms, nothing hidden."
       />
-
-      {/* ══════════════════════════════
-          DESIGN & REGISTRATION PRICING
-      ══════════════════════════════ */}
-      {packagedServices.map((s, si) => (
-        <section
-          key={s.id}
-          id={s.id}
-          className={`py-24 px-6 md:px-12 border-t border-slate-100 ${si % 2 !== 0 ? "bg-white" : ""}`}
-        >
-          <div className="max-w-7xl mx-auto">
-            {/* Service header */}
-            <div className="flex flex-col md:flex-row md:items-center justify-between mb-14 gap-6">
-              <div className="flex items-center gap-4">
-                <div
-                  className={`w-14 h-14 rounded-2xl ${s.iconBg} flex items-center justify-center text-2xl shrink-0`}
-                >
-                  {s.icon}
-                </div>
-                <div>
-                  <h2 className="text-2xl font-black text-slate-900">
-                    {s.label}
-                  </h2>
-                  <p className="text-slate-500 text-sm">{s.tagline}</p>
-                </div>
-              </div>
-
-              <div className="flex gap-3 shrink-0">
-                <Link
-                  href={s.serviceLink}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-slate-600 hover:text-slate-900 transition-colors border border-slate-200 px-5 py-2.5 rounded-full hover:border-slate-400"
-                >
-                  Service page
-                </Link>
-                <Link
-                  href={s.link}
-                  className="inline-flex items-center gap-1.5 text-sm font-bold text-[#FF5C00] hover:text-orange-600 transition-colors border border-orange-200 px-5 py-2.5 rounded-full hover:border-orange-400"
-                >
-                  Full breakdown <BsArrowRight />
-                </Link>
-              </div>
-            </div>
-
-            {/* Tier cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-              {s.tiers.map((t) => (
-                <div
-                  key={t.tier}
-                  className={`relative rounded-3xl flex flex-col gap-6 p-8 ${
-                    t.highlight
-                      ? "bg-slate-900 ring-2 ring-[#FF5C00]"
-                      : "bg-[#fafafa] border border-slate-100"
-                  }`}
-                >
-                  {t.highlight && (
-                    <div className="absolute top-5 right-5 bg-[#FF5C00] text-white text-[10px] font-black uppercase tracking-widest px-3 py-1.5 rounded-full">
-                      Popular
-                    </div>
-                  )}
-
-                  <div>
-                    <p
-                      className={`text-xs font-black uppercase tracking-widest mb-2 ${t.highlight ? "text-[#FF5C00]" : "text-slate-400"}`}
-                    >
-                      {t.tier}
-                    </p>
-                    <p
-                      className={`text-3xl font-extrabold ${t.highlight ? "text-white" : "text-slate-900"}`}
-                    >
-                      {formatPriceItem(t, currency)}
-                    </p>
-                  </div>
-
-                  <ul className="space-y-2.5 flex-1">
-                    {t.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2.5 text-sm">
-                        <BsCheckLg
-                          className={`shrink-0 ${t.highlight ? "text-[#FF5C00]" : "text-green-500"}`}
-                        />
-                        <span
-                          className={
-                            t.highlight ? "text-slate-300" : "text-slate-600"
-                          }
-                        >
-                          {f}
-                        </span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <Link
-                    href={`/contact?service=${encodeURIComponent(s.label)}`}
-                    className={`inline-flex items-center justify-center gap-2 py-3.5 rounded-full font-bold text-sm transition-all duration-300 ${
-                      t.highlight
-                        ? "bg-[#FF5C00] text-white hover:bg-orange-500"
-                        : "bg-white border border-slate-200 text-slate-900 hover:bg-slate-900 hover:text-white hover:border-slate-900"
-                    }`}
-                  >
-                    {t.customPrice ? "Let's Talk →" : "Get Started →"}
-                  </Link>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-6 text-center">
-              <Link
-                href={s.link}
-                className="inline-flex items-center gap-2 text-sm font-bold text-slate-500 hover:text-[#FF5C00] transition-colors group"
-              >
-                See full feature comparison for {s.label}
-                <span className="group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
-              </Link>
-            </div>
-          </div>
-        </section>
-      ))}
 
       {/* ══════════════════════════════
           PAYMENT TERMS
@@ -437,15 +198,15 @@ export default async function Pricing() {
             {[
               {
                 q: "Are these prices fixed or can they change?",
-                a: "Website and app-type prices are fixed for the exact scope listed on that type's page — no vague estimates. Graphic Design and Business Registration prices are starting points that can vary with complexity. Either way, you get a written quote before any work begins.",
+                a: "Website and app-type prices are fixed for the exact scope listed on that type's page — no vague estimates. You get a written quote before any work begins.",
               },
               {
                 q: "What's not included in the service fee?",
-                a: "Domain registration, web hosting, Apple/Google developer account fees, CAC government filing fees, and any third-party software subscriptions are billed separately at exact cost with zero markup.",
+                a: "Domain registration, web hosting, Apple/Google developer account fees, and any third-party software subscriptions are billed separately at exact cost with zero markup.",
               },
               {
                 q: "Can I add features or upgrade later?",
-                a: "For website and app types, additional features beyond the listed scope are quoted separately and added on top of the price. For Graphic Design and Business Registration, you can move up to a higher tier at any time by paying the difference.",
+                a: "Additional features beyond the listed scope are quoted separately and added on top of the price.",
               },
               {
                 q: "Do you offer payment in instalments?",

@@ -7,12 +7,11 @@ export const metadata = {
   metadataBase: new URL("https://devolasolutions.com"),
   title: "Blog | Devola Solutions",
   description:
-    "Practical guides on web development, mobile apps, design, and business registration from Devola Solutions — written from real projects, not theory.",
+    "Practical guides on web development, mobile apps, and design from Devola Solutions — written from real projects, not theory.",
   keywords: [
     "web development blog",
     "mobile app development blog",
     "Nigeria tech blog",
-    "business registration guide Nigeria",
     "Devola Solutions blog",
   ],
   authors: [{ name: "Devola Solutions", url: "https://devolasolutions.com" }],
@@ -25,14 +24,14 @@ export const metadata = {
     url: "https://devolasolutions.com/blog",
     siteName: "Devola Solutions",
     title: "Blog | Devola Solutions",
-    description: "Practical guides on web development, mobile apps, design, and business registration.",
+    description: "Practical guides on web development, mobile apps, and design.",
     locale: "en_NG",
     alternateLocale: alternateLocales,
   },
   twitter: {
     card: "summary_large_image",
     title: "Blog | Devola Solutions",
-    description: "Practical guides on web development, mobile apps, design, and business registration.",
+    description: "Practical guides on web development, mobile apps, and design.",
     creator: "@devolasolutions",
   },
 };

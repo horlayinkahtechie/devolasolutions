@@ -16,8 +16,6 @@ import { getStoredUtm, isGoogleAdsLead, trackEvent, trackLeadConversion } from "
 const services = [
   "Web Development",
   "Mobile App Development",
-  "Graphic Design",
-  "Business Registration",
   "Multiple services",
   "Not sure yet — need advice",
 ];

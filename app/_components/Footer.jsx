@@ -53,8 +53,6 @@ const Footer = () => (
               {[
                 { label: "Web Development", href: "/services/web-development" },
                 { label: "Mobile App Dev", href: "/services/app-development" },
-                { label: "Graphic Design", href: "/services/graphic-design" },
-                { label: "Business Registration", href: "/services/business-registration" },
               ].map(({ label, href }) => (
                 <li key={label}>
                   <Link href={href} className="text-slate-400 text-sm font-medium hover:text-white transition-colors duration-200">

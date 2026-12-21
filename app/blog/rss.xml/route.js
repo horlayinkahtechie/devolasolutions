@@ -35,7 +35,7 @@ export async function GET() {
   <channel>
     <title>Devola Solutions Blog</title>
     <link>${BASE_URL}/blog</link>
-    <description>Practical guides on web development, mobile apps, design, and business registration.</description>
+    <description>Practical guides on web development, mobile apps, and design.</description>
     <language>en</language>${items}
   </channel>
 </rss>`;

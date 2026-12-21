@@ -8,8 +8,6 @@ import ProjectImage from "./ProjectImage";
 const filters = [
   { label: "Web Development", value: "Web Development" },
   { label: "Mobile App", value: "Mobile App" },
-  { label: "Graphic Design", value: "Graphic Design" },
-  { label: "Business Registration", value: "Business Registration" },
 ];
 
 const ProjectCardContent = ({ project }) => (

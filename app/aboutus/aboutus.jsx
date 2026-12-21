@@ -42,7 +42,7 @@ const SectionLabel = ({ text }) => (
 ───────────────────────────────────────────── */
 const heroStats = [
   { value: "Custom-Built", label: "No Templates, Ever" },
-  { value: "Full-Stack", label: "Dev, Design & Legal" },
+  { value: "Full-Stack", label: "Dev & Design" },
   { value: "Nigeria-Based", label: "Remote-Friendly" },
   { value: "Client-First", label: "Support After Launch" },
 ];
@@ -59,10 +59,6 @@ const milestones = [
   {
     year: "2024",
     text: "Launched mobile app division; UI/UX design added to services.",
-  },
-  {
-    year: "2025",
-    text: "Business registration services introduced, partnering with CAC.",
   },
   {
     year: "2026",
@@ -93,7 +89,7 @@ const differentiators = [
   {
     icon: <RiShakeHandsFill />,
     title: "True End-to-End Service",
-    desc: "Design, development, mobile, hosting, and business registration — one team handles your entire digital journey.",
+    desc: "Design, development, mobile, and hosting — one team handles your entire digital journey.",
     bg: "bg-[#FF5C00]",
     border: "border-orange-400/30",
     dark: true,
@@ -131,14 +127,6 @@ const team = [
     bg: "bg-blue-100",
     text: "text-blue-700",
     bio: "User experience obsessive with 4+ years of Figma-first product design experience.",
-  },
-  {
-    name: "Akinbami Awwal",
-    role: "Business Consultant",
-    initials: "AA",
-    bg: "bg-orange-50",
-    text: "text-[#FF5C00]",
-    bio: "Specialist in CAC registration, compliance, and helping founders get their legal footing right.",
   },
 ];
 
@@ -191,13 +179,6 @@ const achievements = [
     bg: "bg-white",
     text: "text-slate-900",
     sub: "text-slate-400",
-  },
-  {
-    value: "Legal Expertise",
-    label: "CAC, TIN & SCUML",
-    bg: "bg-slate-900",
-    text: "text-white",
-    sub: "text-slate-500",
   },
 ];
 
@@ -486,7 +467,7 @@ export default function Aboutus() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {team.map((m, i) => (
               <div
                 key={`${m.name}-${i}`}
@@ -565,7 +546,7 @@ export default function Aboutus() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {achievements.map(({ value, label, bg, text, sub }) => (
               <div
                 key={label}
