@@ -213,7 +213,23 @@ export const projects = [
       testimonial: null,
     },
   },
-  
+  {
+    id: 5,
+    slug: "india-africa-cooperatives-forum",
+    name: "India Africa Cooperatives Forum",
+    category: "Web Development",
+    type: "web",
+    tools: "HTML · CSS · JavaScript · TailwindCSS",
+    desc: "A website for the India–Africa Co-operatives Forum (INACOF), an initiative of CECODA — covering membership registration, country council coordinators across 12 countries, and the Forum's shared objectives for cooperation between co-operatives in India and Africa.",
+    image: "/indiaafricacooperatives.png",
+    screenBg: "bg-cyan-100",
+    tag: "bg-cyan-50 text-cyan-700",
+    year: "2026",
+    featured: true,
+    status: "Completed",
+    link: "https://indiaafricacooperativesforum.com",
+  },
+
   {
     id: 31,
     slug: "feberto-techniques",
@@ -618,6 +634,22 @@ export const projects = [
     },
   },
   {
+    id: 38,
+    slug: "anzar-prime-estates",
+    name: "Anzar Prime Estates",
+    category: "Web Development",
+    type: "web",
+    tools: "HTML · CSS · JavaScript · TailwindCSS",
+    desc: "A company website for a real estate and infrastructure development firm in Abuja, Nigeria — covering residential and commercial development, road construction, bridges and renovations.",
+    image: "/anzar.png",
+    screenBg: "bg-slate-100",
+    tag: "bg-slate-50 text-slate-600",
+    year: "2026",
+    featured: true,
+    status: "Completed",
+    link: "https://aznarprimeestates.com",
+  },
+  {
     id: 27,
     slug: "amac-tax-mobile-app",
     name: "AMAC Tax (Mobile App)",
@@ -645,6 +677,7 @@ export const projects = [
       },
     },
   },
+
   {
     id: 9,
     slug: "campfleet",
@@ -845,20 +878,5 @@ export const projects = [
     status: "Completed",
     link: "https://ayorbas.com",
   },
-  {
-    id: 38,
-    slug: "anzar-prime-estates",
-    name: "Anzar Prime Estates",
-    category: "Web Development",
-    type: "web",
-    tools: "HTML · CSS · JavaScript · TailwindCSS",
-    desc: "A company website for a real estate and infrastructure development firm in Abuja, Nigeria — covering residential and commercial development, road construction, bridges and renovations.",
-    image: "/anzar.png",
-    screenBg: "bg-slate-100",
-    tag: "bg-slate-50 text-slate-600",
-    year: "2026",
-    featured: true,
-    status: "Completed",
-    link: "https://aznarprimeestates.com",
-  },
+  
 ];
