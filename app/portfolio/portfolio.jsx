@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import FinalCTA from "../_components/FinalCTA";
 import ProjectImage from "../_components/ProjectImage";
+import ClientStoryShowcase from "../_components/ClientStoryShowcase";
 import { projects as allProjects } from "../_data/projects";
 
 /* ─────────────────────────────────
@@ -474,6 +475,8 @@ export default function Portfolio() {
           </div>
         </div>
       </section>
+
+      <ClientStoryShowcase />
 
       <FinalCTA />
     </div>

@@ -55,7 +55,7 @@ const addOns = [
 const faqs = [
   {
     q: "What is the payment structure?",
-    a: "60% upfront to begin work, 40% before the final build is handed over. Large custom projects (like fintech or logistics apps) use a milestone-based payment schedule agreed at the start.",
+    a: "40% upfront to begin work, then three 20% milestone payments as development progresses, with the final 20% due on completion. Large custom projects (like fintech or logistics apps) can use a fully custom milestone schedule agreed at the start.",
   },
   {
     q: "Are Apple Developer and Google Play accounts included?",

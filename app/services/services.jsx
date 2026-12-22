@@ -105,7 +105,7 @@ const whyReasons = [
   {
     icon: <BsLightningCharge />,
     title: "Fast, Reliable Delivery",
-    desc: "Most web projects land in 2–4 weeks. We keep you updated at every stage so nothing catches you off guard.",
+    desc: "Simple business sites can launch in under a week; more complex builds take up to 6 weeks. We keep you updated at every stage so nothing catches you off guard.",
     featured: false,
   },
   {

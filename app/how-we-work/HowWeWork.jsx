@@ -56,7 +56,7 @@ const phases = [
       "Written project scope document",
       "Itemised pricing with no hidden fees",
       "Realistic milestone-based timeline",
-      "Clear payment schedule (60% upfront, 40% on delivery)",
+      "Clear payment schedule agreed upfront (60/40 for websites, 40/20/20/20 for mobile apps)",
       "Signed agreement before any work begins",
     ],
     outcome:

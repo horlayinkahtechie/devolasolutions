@@ -135,7 +135,7 @@ export default function Home() {
       <About />
       <SolutionsCatalog />
       <FAQs />
-      <ClientStoryShowcase fixedHref="/portfolio/dwelcore" />
+      <ClientStoryShowcase fixedHrefs={["/portfolio/dwelcore", "/portfolio/campfleet"]} />
       <FinalCTA />
 
       <Footer />

@@ -487,6 +487,7 @@ const mobile = [
     summary:
       "A complete commerce platform — from a focused storefront app to a full multi-vendor system with a matching web app and dispatch management, across three tiers.",
     timeline: "8–16 weeks depending on tier",
+    payment: "40% / 20% / 20% / 20%",
     bestFor: ["Established retail brands", "Marketplaces", "Multi-vendor stores", "Scaling D2C brands"],
     highlights: [
       "iOS & Android app, built once in React Native",
@@ -559,6 +560,7 @@ const mobile = [
     summary:
       "A VTU / bills app with a wallet system, biller integrations, transaction history and a full admin back office.",
     timeline: "8–12 weeks",
+    payment: "40% / 20% / 20% / 20%",
     bestFor: ["Fintech startups", "Agents & aggregators", "Telcos' partners", "Existing wallets adding bills"],
     features: [
       "iOS & Android app",

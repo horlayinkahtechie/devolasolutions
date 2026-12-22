@@ -23,8 +23,8 @@ const guarantees = [
     desc: "Service fees are fixed. Third-party costs are billed at exact cost — zero markup.",
   },
   {
-    title: "60% upfront, 40% on delivery",
-    desc: "We never ask for full payment before you've seen a finished product.",
+    title: "Never full payment upfront",
+    desc: "Websites are 60% upfront / 40% on delivery; mobile apps are 40% upfront with three 20% milestones. You never pay in full before you've seen a finished product.",
   },
   {
     title: "Full ownership on delivery",
@@ -139,19 +139,19 @@ export default function Pricing() {
             <div className="space-y-5">
               {[
                 {
-                  step: "60%",
-                  title: "Upfront to begin",
-                  desc: "Paid after scope sign-off. This kickstarts design and development.",
+                  step: "Web",
+                  title: "Websites — 60/40",
+                  desc: "60% upfront after scope sign-off, 40% on final delivery before handover of source code, files, and login credentials.",
                 },
                 {
-                  step: "40%",
-                  title: "On final delivery",
-                  desc: "Paid before handover of source code, files, and login credentials.",
+                  step: "App",
+                  title: "Mobile apps — 40/20/20/20",
+                  desc: "40% upfront to begin, then three 20% milestone payments through development, with the final 20% due on completion.",
                 },
                 {
                   step: "Alt",
                   title: "Milestone billing",
-                  desc: "Large custom projects use an agreed milestone schedule instead of 60/40.",
+                  desc: "Very large custom builds can use a fully agreed milestone schedule instead.",
                 },
               ].map((item) => (
                 <div key={item.title} className="flex items-start gap-4">
@@ -210,7 +210,7 @@ export default function Pricing() {
               },
               {
                 q: "Do you offer payment in instalments?",
-                a: "Standard projects use 60% upfront and 40% on delivery. Large custom projects use a milestone schedule. We don't offer open-ended instalment plans beyond the project agreement.",
+                a: "Websites use 60% upfront and 40% on delivery. Mobile apps use 40% upfront and three 20% milestone payments. Large custom projects use an agreed milestone schedule. We don't offer open-ended instalment plans beyond the project agreement.",
               },
               {
                 q: "What happens if my project goes over scope?",

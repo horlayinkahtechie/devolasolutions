@@ -57,7 +57,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Mobile App Development Cost | Devola Solutions",
     description:
-      "A fixed price for every app type — from $1,500 e-commerce apps to $15,000 logistics & delivery platforms. iOS & Android via React Native. 60% upfront, 40% on delivery.",
+      "A fixed price for every app type — from $1,500 e-commerce apps to $15,000 logistics & delivery platforms. iOS & Android via React Native. 40% upfront, 20/20/20 through delivery.",
     creator: "@devolasolutions",
   },
 };

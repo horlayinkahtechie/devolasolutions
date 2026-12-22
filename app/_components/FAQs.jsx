@@ -6,7 +6,7 @@ const faqData = {
   "Web Development": [
     {
       q: "How long does a website take to build?",
-      a: "Most business websites take 2–4 weeks from kickoff to launch, depending on the number of pages, custom features, and third-party integrations. We'll give you a precise timeline after our initial discovery call.",
+      a: "Most business websites launch in under a week. More complex builds — custom features, integrations, or larger e-commerce sites — can take up to 6 weeks. We'll give you a precise timeline after our initial discovery call.",
     },
     {
       q: "What technologies do you use?",
@@ -18,7 +18,7 @@ const faqData = {
     },
     {
       q: "How do we handle payments?",
-      a: "We typically work on a 60/40 basis: A 60% deposit to secure your slot in our production calendar and 40% upon project completion. For larger mobile projects, we can break this into monthly milestones.",
+      a: "We typically work on a 60/40 basis: A 60% deposit to secure your slot in our production calendar and 40% upon project completion. Large custom projects can use an agreed milestone schedule instead.",
     },
     {
       q: "Do you offer hosting and ongoing maintenance?",
@@ -44,7 +44,7 @@ const faqData = {
     },
     {
       q: "How do we handle payments?",
-      a: "We typically work on a 60/40 basis: A 60% deposit to secure your slot in our production calendar and 40% upon project completion. For larger mobile projects, we can break this into monthly milestones.",
+      a: "Mobile apps work on a 40/20/20/20 basis: a 40% deposit to secure your slot in our production calendar, then three 20% milestone payments as development progresses, with the final 20% due on completion.",
     },
     {
       q: "What if I already have wireframes or a Figma design?",

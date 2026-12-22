@@ -434,7 +434,7 @@ export default async function WebDevelopment() {
                   </span>
                   <div>
                     <div className="text-white text-sm font-black">
-                      2–4 weeks
+                      &lt;1–6 weeks
                     </div>
                     <div className="text-slate-500 text-xs">avg. delivery</div>
                   </div>
